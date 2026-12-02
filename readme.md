@@ -1,8 +1,10 @@
-# An NOT OFFICIAL torch implementation of ADJSCC
-# This is an NOT official torch implementation of ADJSCC:
-## [paper:Wireless Image Transmission Using Deep Source Channel Coding With Attention Modules](https://ieeexplore.ieee.org/document/9438648)
-The implementation thanks to Jorge! Full respect!
-[GDN pytorch](https://github.com/jorge-pessoa/pytorch-gdn)
+# An unoffcial torch implementation of JSCC
+**This is an NOT official torch implementation of ADJSCC:** [paper:Wireless Image Transmission Using Deep Source Channel Coding With Attention Modules](https://ieeexplore.ieee.org/document/9438648) and JSCC [Deep joint source-channel coding for wireless image transmission](https://ieeexplore.ieee.org/document/8723589)
+
+We note that this repository is no longer maintained because the weights have been lost. Nevertheless, we would be glad if it could still be helpful to other developers.
+
+The implementation thanks to Jorge and full respect! [GDN pytorch](https://github.com/jorge-pessoa/pytorch-gdn)
+
 ## Usage
 ### 1.create env:
 ```python
@@ -90,7 +92,6 @@ from torch.autograd import Function
 class LowerBound(Function):
     @staticmethod
     def forward(ctx, inputs, bound):
-        # 确保 b 在 inputs 的设备上
         b = torch.ones(inputs.size(), device=inputs.device) * bound
         ctx.save_for_backward(inputs, b)
         return torch.max(inputs, b)
@@ -161,7 +162,31 @@ class GDN(nn.Module):
 ```
 
 ## Citation: 
-J. Xu, B. Ai, W. Chen, A. Yang, P. Sun and M. Rodrigues, "Wireless Image Transmission Using Deep Source Channel Coding With Attention Modules," in IEEE Transactions on Circuits and Systems for Video Technology, vol. 32, no. 4, pp. 2315-2328, April 2022, doi: 10.1109/TCSVT.2021.3082521.
+thanks to these paper which helped us during reproduction, please considering these paper:
+```bash
+@ARTICLE{9438648,
+  author={Xu, Jialong and Ai, Bo and Chen, Wei and Yang, Ang and Sun, Peng and Rodrigues, Miguel},
+  journal={IEEE Transactions on Circuits and Systems for Video Technology}, 
+  title={Wireless Image Transmission Using Deep Source Channel Coding With Attention Modules}, 
+  year={2022},
+  volume={32},
+  number={4},
+  pages={2315-2328},
+  keywords={Signal to noise ratio;Channel coding;Decoding;Wireless communication;Source coding;Transform coding;Image coding;Joint source channel coding;deep learning;deep neural network;attention mechanism},
+  doi={10.1109/TCSVT.2021.3082521}}
+
+@ARTICLE{11144761,
+  author={Chang, Haoze and Ma, Lin and Qin, Danyang},
+  journal={IEEE Transactions on Vehicular Technology}, 
+  title={SNR Adaptive Attention Joint Source Channel Coding for Enhanced Image Transmission in Wireless Vehicular System}, 
+  year={2026},
+  volume={75},
+  number={2},
+  pages={2734-2748},
+  keywords={Decoding;Image communication;Tensors;Wireless communication;Channel coding;Training;Feature extraction;Receivers;Real-time systems;PSNR;Vehicle wireless communication;attention mechanisms;JSCC;adaptive image transmission},
+  doi={10.1109/TVT.2025.3604058}}
+```
+
 
 
 
